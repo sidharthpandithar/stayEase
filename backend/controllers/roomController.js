@@ -179,6 +179,7 @@ export const updateRoom = async (req, res) => {
     }
 
     if (status !== undefined) {
+      // Occupied status is managed automatically through tenant assignment.
       if (!["available", "maintenance"].includes(status)) {
         return res.status(400).json({
           status: "error",
@@ -186,18 +187,16 @@ export const updateRoom = async (req, res) => {
         });
       }
 
-      if (status === "maintenance") {
-        const activeTenant = await Tenant.findOne({
-          room: room._id,
-          status: "active",
-        });
+      const activeTenant = await Tenant.findOne({
+        room: room._id,
+        status: "active",
+      });
 
-        if (activeTenant) {
-          return res.status(400).json({
-            status: "error",
-            message: "Cannot mark an occupied room as maintenance",
-          });
-        }
+      if (activeTenant) {
+        return res.status(400).json({
+          status: "error",
+          message: "Cannot change the status of an occupied room",
+        });
       }
 
       room.status = status;
@@ -297,6 +296,10 @@ export const assignTenantToRoom = async (req, res) => {
     tenant.room = roomId;
     await tenant.save();
 
+    // Automatically mark the room as occupied.
+    room.status = "occupied";
+    await room.save();
+
     res.status(200).json({
       status: "success",
       message: "Tenant assigned to room successfully",
@@ -355,6 +358,12 @@ export const vacateRoom = async (req, res) => {
 
     tenant.room = null;
     await tenant.save();
+
+    // Make the room available again after the tenant leaves.
+    if (previousRoom && previousRoom.status !== "maintenance") {
+      previousRoom.status = "available";
+      await previousRoom.save();
+    }
 
     res.status(200).json({
       status: "success",

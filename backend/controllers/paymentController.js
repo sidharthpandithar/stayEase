@@ -81,7 +81,14 @@ export const getAllPayments = async (req, res) => {
   try {
     const payments = await Payment.find()
       .populate("tenant", "name email phone")
-      .populate("rent", "billingMonth baseRent totalAmount")
+      .populate({
+        path: "rent",
+        select: "billingMonth baseRent totalAmount additionalCharges",
+        populate: {
+          path: "room",
+          select: "roomNumber",
+        },
+      })
       .sort({ paidAt: -1 });
 
     return res.status(200).json({

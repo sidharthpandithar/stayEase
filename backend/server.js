@@ -29,7 +29,7 @@ app.use("/api/admin/tenants", authMiddleware, tenantRoutes);
 app.use("/api/admin/rooms", authMiddleware, roomRoutes);
 app.use("/api/admin/rent", authMiddleware, rentRoutes);
 app.use("/api/admin/payments", authMiddleware, paymentRoutes);
-app.use("/api/tenant", tenantAuthMiddleware, tenantPortalRoutes);
+app.use("/api/tenant", tenantPortalRoutes);
 
 // Root route
 app.get("/", (req, res) => {

@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My Profile | StayEase</title>
+    <link rel="stylesheet" href="../css/output.css" />
+    <script src="https://unpkg.com/lucide@latest"></script>
+  </head>
+
+  <body class="bg-slate-100 text-slate-800">
+    <!-- MOBILE OVERLAY -->
+    <div
+      id="sidebarOverlay"
+      class="fixed inset-0 z-40 hidden bg-black/40 lg:hidden"
+    ></div>
+
+    <div class="flex min-h-screen">
+      <!-- SIDEBAR -->
+      <aside
+        id="sidebar"
+        class="fixed inset-y-0 left-0 z-40 flex h-dvh w-64 -translate-x-full transform flex-col overflow-hidden bg-slate-900 text-white transition-transform duration-300 md:static md:translate-x-0"
+      >
+        <div class="border-b border-slate-700 px-6 py-6">
+          <h1 class="text-2xl font-bold">
+            Stay<span class="text-indigo-400">Ease</span>
+          </h1>
+          <p class="mt-1 text-xs text-slate-400">Tenant Portal</p>
+        </div>
+
+        <nav class="flex-1 space-y-2 px-4 py-6">
+          <p class="mb-3 px-3 text-xs uppercase tracking-wider text-slate-500">
+            Main Menu
+          </p>
+
+          <a
+            href="./dashboard.html"
+            class="flex items-center gap-3 rounded-lg px-3 py-3 text-slate-300 hover:bg-slate-800"
+          >
+            <i data-lucide="layout-dashboard" class="h-5 w-5"></i>
+            Dashboard
+          </a>
+
+          <a
+            href="./room.html"
+            class="flex items-center gap-3 rounded-lg px-3 py-3 text-slate-300 hover:bg-slate-800"
+          >
+            <i data-lucide="bed-double" class="h-5 w-5"></i>
+            My Room
+          </a>
+
+          <a
+            href="./rent.html"
+            class="flex items-center gap-3 rounded-lg px-3 py-3 text-slate-300 hover:bg-slate-800"
+          >
+            <i data-lucide="receipt" class="h-5 w-5"></i>
+            Rent & Bills
+          </a>
+
+          <a
+            href="./payments.html"
+            class="flex items-center gap-3 rounded-lg px-3 py-3 text-slate-300 hover:bg-slate-800"
+          >
+            <i data-lucide="wallet" class="h-5 w-5"></i>
+            Payment History
+          </a>
+
+          <a
+            href="./profile.html"
+            class="flex items-center gap-3 rounded-lg bg-indigo-600 px-3 py-3 text-white"
+          >
+            <i data-lucide="user-round" class="h-5 w-5"></i>
+            My Profile
+          </a>
+        </nav>
+
+        <div class="border-t border-slate-700 p-4">
+          <button
+            id="logoutBtn"
+            class="flex w-full items-center gap-3 rounded-lg px-3 py-3 text-slate-300 hover:bg-red-500/10 hover:text-red-400"
+          >
+            <i data-lucide="log-out" class="h-5 w-5"></i>
+            Logout
+          </button>
+        </div>
+      </aside>
+
+      <!-- MAIN CONTENT -->
+      <div class="min-w-0 flex-1">
+        <!-- TOPBAR -->
+
+        <header
+          class="flex items-center justify-between border-b border-slate-200 bg-white px-6 py-4"
+        >
+          <div class="flex items-center gap-3">
+            <button id="menuBtn" class="text-slate-600 md:hidden">
+              <i data-lucide="menu" class="h-6 w-6"></i>
+            </button>
+            <div>
+              <h1 class="text-xl font-bold text-slate-800">My Profile</h1>
+              <p class="text-sm text-slate-500">
+                View your personal and account information
+              </p>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-3">
+            <div class="text-right">
+              <p id="headerTenantName" class="text-sm font-semibold">
+                Loading...
+              </p>
+              <p class="text-xs text-slate-500">Tenant</p>
+            </div>
+            <div
+              class="flex h-10 w-10 items-center justify-center rounded-full bg-indigo-100 font-semibold text-indigo-700"
+            >
+              <span id="tenantInitial">T</span>
+            </div>
+          </div>
+        </header>
+
+        <!-- PAGE CONTENT -->
+        <main class="p-5 sm:p-8">
+          <!-- LOADING -->
+          <div
+            id="profileLoading"
+            class="rounded-2xl border border-slate-200 bg-white p-10 text-center"
+          >
+            <div
+              class="mx-auto h-8 w-8 animate-spin rounded-full border-4 border-indigo-600 border-t-transparent"
+            ></div>
+            <p class="mt-4 text-sm text-slate-500">Loading your profile...</p>
+          </div>
+
+          <!-- ERROR -->
+          <div
+            id="profileError"
+            class="hidden rounded-2xl border border-red-200 bg-red-50 p-6"
+          >
+            <div class="flex items-start gap-3">
+              <i
+                data-lucide="alert-circle"
+                class="mt-0.5 h-5 w-5 text-red-600"
+              ></i>
+              <div>
+                <h3 class="font-semibold text-red-800">
+                  Unable to load profile
+                </h3>
+                <p
+                  id="profileErrorMessage"
+                  class="mt-1 text-sm text-red-700"
+                ></p>
+                <button
+                  id="retryBtn"
+                  class="mt-4 rounded-lg bg-red-600 px-4 py-2 text-sm font-medium text-white hover:bg-red-700"
+                >
+                  Try Again
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- PROFILE CONTENT -->
+          <div id="profileContent" class="hidden space-y-6">
+            <!-- PROFILE HEADER CARD -->
+            <div
+              class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm"
+            >
+              <div
+                class="h-28 bg-gradient-to-r from-indigo-600 to-violet-600"
+              ></div>
+
+              <div class="px-6 pb-6">
+                <div
+                  class="-mt-10 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between"
+                >
+                  <div class="flex items-end gap-4">
+                    <div
+                      class="flex items-center justify-center rounded-full border-4 border-white bg-indigo-100 text-2xl font-bold text-indigo-700 shadow-sm"
+                      style="width: 64px; height: 64px; margin: 6px"
+                    >
+                      <span id="profileInitials">--</span>
+                    </div>
+
+                    <div class="flex justify-center items-start flex-col">
+                      <h3
+                        id="profileName"
+                        class="text-xl font-bold text-slate-900"
+                      >
+                        --
+                      </h3>
+                      <p id="profileEmail" class="mt-1 text-sm text-slate-500">
+                        --
+                      </p>
+                    </div>
+                  </div>
+
+                  <span
+                    id="profileStatus"
+                    class="inline-flex w-fit items-center rounded-full bg-green-100 px-3 py-1.5 text-xs font-semibold text-green-700"
+                  >
+                    Active
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            <!-- PERSONAL INFORMATION -->
+            <div class="rounded-2xl border border-slate-200 bg-white shadow-sm">
+              <div class="border-b border-slate-200 px-6 py-5">
+                <h3 class="font-bold text-slate-800">Personal Information</h3>
+                <p class="mt-1 text-sm text-slate-500">
+                  Your registered contact details
+                </p>
+              </div>
+
+              <div class="grid gap-6 p-6 sm:grid-cols-2">
+                <div>
+                  <p
+                    class="text-xs font-medium uppercase tracking-wide text-slate-400"
+                  >
+                    Full Name
+                  </p>
+                  <p id="detailName" class="mt-2 font-medium text-slate-800">
+                    --
+                  </p>
+                </div>
+
+                <div>
+                  <p
+                    class="text-xs font-medium uppercase tracking-wide text-slate-400"
+                  >
+                    Email Address
+                  </p>
+                  <p
+                    id="detailEmail"
+                    class="mt-2 break-all font-medium text-slate-800"
+                  >
+                    --
+                  </p>
+                </div>
+
+                <div>
+                  <p
+                    class="text-xs font-medium uppercase tracking-wide text-slate-400"
+                  >
+                    Phone Number
+                  </p>
+                  <p id="detailPhone" class="mt-2 font-medium text-slate-800">
+                    --
+                  </p>
+                </div>
+
+                <div>
+                  <p
+                    class="text-xs font-medium uppercase tracking-wide text-slate-400"
+                  >
+                    Date Joined
+                  </p>
+                  <p
+                    id="detailJoinedAt"
+                    class="mt-2 font-medium text-slate-800"
+                  >
+                    --
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- ROOM INFORMATION -->
+            <div class="rounded-2xl border border-slate-200 bg-white shadow-sm">
+              <div class="border-b border-slate-200 px-6 py-5">
+                <h3 class="font-bold text-slate-800">Room Information</h3>
+                <p class="mt-1 text-sm text-slate-500">
+                  Your current room assignment
+                </p>
+              </div>
+
+              <div class="grid gap-6 p-6 sm:grid-cols-2">
+                <div>
+                  <p
+                    class="text-xs font-medium uppercase tracking-wide text-slate-400"
+                  >
+                    Room Number
+                  </p>
+                  <p
+                    id="detailRoomNumber"
+                    class="mt-2 font-medium text-slate-800"
+                  >
+                    --
+                  </p>
+                </div>
+
+                <div>
+                  <p
+                    class="text-xs font-medium uppercase tracking-wide text-slate-400"
+                  >
+                    Monthly Rent
+                  </p>
+                  <p
+                    id="detailMonthlyRent"
+                    class="mt-2 font-medium text-slate-800"
+                  >
+                    --
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </main>
+      </div>
+    </div>
+
+    <script type="module" src="./profile.js"></script>
+  </body>
+</html>

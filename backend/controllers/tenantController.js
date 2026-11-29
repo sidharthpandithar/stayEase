@@ -98,6 +98,7 @@ export const getAllTenants = async (req, res) => {
   try {
     const tenants = await Tenant.find()
       .select("-password")
+      .populate("room", "roomNumber")
       .sort({ createdAt: -1 });
 
     res.status(200).json({
@@ -119,7 +120,9 @@ export const getTenantById = async (req, res) => {
   try {
     const { id } = req.params;
 
-    const tenant = await Tenant.findById(id).select("-password");
+    const tenant = await Tenant.findById(id)
+      .select("-password")
+      .populate("room", "roomNumber");
 
     if (!tenant) {
       return res.status(404).json({
@@ -185,6 +188,8 @@ export const updateTenant = async (req, res) => {
     if (phone) tenant.phone = phone.trim();
 
     // Update tenant status
+    let previousRoom = null;
+
     if (status !== undefined) {
       if (!["active", "inactive"].includes(status)) {
         return res.status(400).json({
@@ -193,10 +198,21 @@ export const updateTenant = async (req, res) => {
         });
       }
 
+      // Release room when tenant becomes inactive
+      if (status === "inactive" && tenant.room) {
+        previousRoom = await Room.findById(tenant.room);
+        tenant.room = null;
+      }
+
       tenant.status = status;
     }
 
     await tenant.save();
+    // Update released room status
+    if (previousRoom && previousRoom.status !== "maintenance") {
+      previousRoom.status = "available";
+      await previousRoom.save();
+    }
 
     res.status(200).json({
       status: "success",
@@ -252,6 +268,12 @@ export const deactivateTenant = async (req, res) => {
     tenant.status = "inactive";
 
     await tenant.save();
+
+    // Automatically make the released room available
+    if (previousRoom && previousRoom.status !== "maintenance") {
+      previousRoom.status = "available";
+      await previousRoom.save();
+    }
 
     res.status(200).json({
       status: "success",

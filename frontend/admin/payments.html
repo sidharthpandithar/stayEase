@@ -1,0 +1,390 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Payments | StayEase</title>
+    <link href="../css/output.css" rel="stylesheet" />
+    <script src="https://unpkg.com/lucide@latest"></script>
+  </head>
+
+  <body class="min-h-screen bg-gray-50 text-gray-800">
+    <div
+      id="sidebarOverlay"
+      class="fixed inset-0 z-40 hidden bg-black/40 lg:hidden"
+    ></div>
+
+    <div class="flex min-h-screen">
+      <aside
+        id="sidebar"
+        class="fixed inset-y-0 left-0 z-40 flex w-64 -translate-x-full transform flex-col bg-slate-900 text-white transition-transform duration-300 md:static md:translate-x-0"
+      >
+        <div class="border-b border-slate-700 px-6 py-6">
+          <h1 class="text-2xl font-bold">
+            Stay<span class="text-indigo-400">Ease</span>
+          </h1>
+          <p class="mt-1 text-xs text-slate-400">Property Management</p>
+        </div>
+
+        <nav class="flex-1 space-y-2 px-4 py-6">
+          <p class="mb-3 px-3 text-xs uppercase tracking-wider text-slate-500">
+            Main Menu
+          </p>
+          <a
+            href="./dashboard.html"
+            class="flex items-center gap-3 rounded-lg px-3 py-3 text-slate-300 hover:bg-slate-800"
+          >
+            <i data-lucide="layout-dashboard" class="h-5 w-5"></i>Dashboard
+          </a>
+          <a
+            href="./tenants.html"
+            class="flex items-center gap-3 rounded-lg px-3 py-3 text-slate-300 hover:bg-slate-800"
+          >
+            <i data-lucide="users" class="h-5 w-5"></i>Tenants
+          </a>
+          <a
+            href="./rooms.html"
+            class="flex items-center gap-3 rounded-lg px-3 py-3 text-slate-300 hover:bg-slate-800"
+          >
+            <i data-lucide="door-open" class="h-5 w-5"></i>Rooms
+          </a>
+          <a
+            href="./rent.html"
+            class="flex items-center gap-3 rounded-lg px-3 py-3 text-slate-300 hover:bg-slate-800"
+          >
+            <i data-lucide="receipt" class="h-5 w-5"></i>Rent Management
+          </a>
+          <a
+            href="./payments.html"
+            class="flex items-center gap-3 rounded-lg bg-indigo-600 px-3 py-3 text-white"
+          >
+            <i data-lucide="wallet" class="h-5 w-5"></i>Payments
+          </a>
+        </nav>
+
+        <div class="border-t border-slate-700 p-4">
+          <button
+            id="logoutBtn"
+            class="flex w-full items-center gap-3 rounded-lg px-3 py-3 text-slate-300 hover:bg-red-500/10 hover:text-red-400"
+          >
+            <i data-lucide="log-out" class="h-5 w-5"></i>Logout
+          </button>
+        </div>
+      </aside>
+
+      <main class="min-w-0 flex-1">
+        <header
+          class="flex h-20 items-center justify-between border-b border-gray-200 bg-white px-5 sm:px-8"
+        >
+          <div class="flex items-center gap-4">
+            <button
+              id="menuToggle"
+              class="rounded-lg p-2 text-gray-600 hover:bg-gray-100 lg:hidden"
+            >
+              <i data-lucide="menu" class="h-6 w-6"></i>
+            </button>
+            <div>
+              <h2 class="text-xl font-semibold">Payments</h2>
+              <p class="text-sm text-slate-500">
+                Track rent payments received from tenants
+              </p>
+            </div>
+          </div>
+          <button
+            id="refreshPaymentsBtn"
+            class="flex items-center gap-2 rounded-lg border border-gray-300 px-3 py-2.5 text-sm font-medium text-gray-600 transition hover:bg-gray-50"
+          >
+            <i data-lucide="refresh-cw" class="h-4 w-4"></i>
+            <span class="hidden sm:inline">Refresh</span>
+          </button>
+        </header>
+
+        <div class="space-y-6 p-5 sm:p-8">
+          <section
+            class="flex flex-col justify-between gap-4 sm:flex-row sm:items-center"
+          >
+            <div>
+              <h1 class="text-2xl font-bold">Payment Overview</h1>
+              <p class="mt-1 text-sm text-slate-500">
+                Summary of recorded rent payments
+              </p>
+            </div>
+            <div class="flex items-center gap-3">
+              <label
+                for="billingMonth"
+                class="text-sm font-medium text-gray-600"
+                >Billing Month</label
+              >
+              <input
+                type="month"
+                id="billingMonth"
+                class="rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100"
+              />
+            </div>
+          </section>
+
+          <section class="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+            <div
+              class="rounded-xl border border-gray-200 bg-white p-5 shadow-sm"
+            >
+              <div class="flex items-center justify-between">
+                <p class="text-sm font-medium text-gray-500">Total Collected</p>
+                <div
+                  class="flex h-10 w-10 items-center justify-center rounded-lg bg-green-50 text-green-600"
+                >
+                  <i data-lucide="wallet" class="h-5 w-5"></i>
+                </div>
+              </div>
+              <h3
+                id="totalCollected"
+                class="mt-4 text-2xl font-bold text-green-600"
+              >
+                ₹0
+              </h3>
+              <p class="mt-1 text-xs text-gray-500">
+                For selected billing month
+              </p>
+            </div>
+
+            <div
+              class="rounded-xl border border-gray-200 bg-white p-5 shadow-sm"
+            >
+              <div class="flex items-center justify-between">
+                <p class="text-sm font-medium text-gray-500">
+                  Payments This Month
+                </p>
+                <div
+                  class="flex h-10 w-10 items-center justify-center rounded-lg bg-indigo-50 text-indigo-600"
+                >
+                  <i data-lucide="calendar-check" class="h-5 w-5"></i>
+                </div>
+              </div>
+              <h3
+                id="paymentsThisMonth"
+                class="mt-4 text-2xl font-bold text-gray-900"
+              >
+                ₹0
+              </h3>
+              <p class="mt-1 text-xs text-gray-500">Based on payment date</p>
+            </div>
+
+            <div
+              class="rounded-xl border border-gray-200 bg-white p-5 shadow-sm"
+            >
+              <div class="flex items-center justify-between">
+                <p class="text-sm font-medium text-gray-500">
+                  Total Transactions
+                </p>
+                <div
+                  class="flex h-10 w-10 items-center justify-center rounded-lg bg-blue-50 text-blue-600"
+                >
+                  <i data-lucide="receipt" class="h-5 w-5"></i>
+                </div>
+              </div>
+              <h3
+                id="totalTransactions"
+                class="mt-4 text-2xl font-bold text-gray-900"
+              >
+                0
+              </h3>
+              <p class="mt-1 text-xs text-gray-500">
+                For selected billing month
+              </p>
+            </div>
+
+            <div
+              class="rounded-xl border border-gray-200 bg-white p-5 shadow-sm"
+            >
+              <div class="flex items-center justify-between">
+                <p class="text-sm font-medium text-gray-500">Average Payment</p>
+                <div
+                  class="flex h-10 w-10 items-center justify-center rounded-lg bg-purple-50 text-purple-600"
+                >
+                  <i data-lucide="chart-no-axes-combined" class="h-5 w-5"></i>
+                </div>
+              </div>
+              <h3
+                id="averagePayment"
+                class="mt-4 text-2xl font-bold text-gray-900"
+              >
+                ₹0
+              </h3>
+              <p class="mt-1 text-xs text-gray-500">
+                For selected billing month
+              </p>
+            </div>
+          </section>
+
+          <section
+            class="overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm"
+          >
+            <div
+              class="flex flex-col justify-between gap-4 border-b border-gray-200 p-5 lg:flex-row lg:items-center"
+            >
+              <div>
+                <h3 class="text-lg font-semibold text-gray-900">
+                  Payment History
+                </h3>
+                <p class="text-sm text-gray-500">
+                  View all recorded tenant payments
+                </p>
+              </div>
+              <div class="flex flex-col gap-3 sm:flex-row">
+                <div class="relative">
+                  <i
+                    data-lucide="search"
+                    class="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-400"
+                  ></i>
+                  <input
+                    type="text"
+                    id="searchInput"
+                    placeholder="Search tenant or room..."
+                    class="w-full rounded-lg border border-gray-300 py-2 pl-9 pr-3 text-sm outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100 sm:w-56"
+                  />
+                </div>
+                <select
+                  id="paymentMethodFilter"
+                  class="rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100"
+                >
+                  <option value="all">All Methods</option>
+                  <option value="cash">Cash</option>
+                  <option value="upi">UPI</option>
+                  <option value="bank_transfer">Bank Transfer</option>
+                  <option value="other">Other</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="overflow-x-auto">
+              <table class="w-full min-w-[900px] text-left text-sm">
+                <thead
+                  class="bg-gray-50 text-xs uppercase tracking-wider text-gray-500"
+                >
+                  <tr>
+                    <th class="px-6 py-4 font-semibold">Tenant</th>
+                    <th class="px-6 py-4 font-semibold">Room</th>
+                    <th class="px-6 py-4 font-semibold">Billing Month</th>
+                    <th class="px-6 py-4 font-semibold">Amount</th>
+                    <th class="px-6 py-4 font-semibold">Method</th>
+                    <th class="px-6 py-4 font-semibold">Reference</th>
+                    <th class="px-6 py-4 font-semibold">Paid On</th>
+                    <th class="px-6 py-4 text-center font-semibold">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="paymentTableBody" class="divide-y divide-gray-100">
+                  <tr>
+                    <td
+                      colspan="8"
+                      class="px-6 py-12 text-center text-gray-500"
+                    >
+                      Loading payments...
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div
+              class="flex items-center justify-between border-t border-gray-200 px-6 py-4"
+            >
+              <p id="paymentCount" class="text-sm text-gray-500">0 payments</p>
+              <p class="text-xs text-gray-400">
+                Payments are recorded from Rent Management
+              </p>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+
+    <div
+      id="paymentDetailsModal"
+      class="fixed inset-0 z-[60] hidden items-center justify-center bg-black/50 p-4"
+    >
+      <div
+        class="w-full max-w-lg overflow-hidden rounded-xl bg-white shadow-xl"
+      >
+        <div
+          class="flex items-center justify-between border-b border-gray-200 px-6 py-5"
+        >
+          <div>
+            <h3 class="text-lg font-bold text-gray-900">Payment Details</h3>
+            <p class="mt-1 text-sm text-gray-500">
+              Complete transaction information
+            </p>
+          </div>
+          <button
+            id="closePaymentDetailsModal"
+            class="rounded-lg p-2 text-gray-400 hover:bg-gray-100 hover:text-gray-600"
+          >
+            <i data-lucide="x" class="h-5 w-5"></i>
+          </button>
+        </div>
+        <div id="paymentDetailsContent" class="space-y-5 p-6">
+          <p class="text-center text-sm text-gray-500">
+            Loading payment details...
+          </p>
+        </div>
+        <div class="border-t border-gray-100 px-6 py-4 text-right">
+          <button
+            id="closePaymentDetailsBtn"
+            class="rounded-lg border border-gray-300 px-4 py-2 text-sm font-medium text-gray-600 hover:bg-gray-50"
+          >
+            Close
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- View Payment Details Modal -->
+    <div
+      id="viewPaymentModal"
+      class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 p-4"
+    >
+      <div class="w-full max-w-lg rounded-2xl bg-white shadow-xl">
+        <!-- Modal Header -->
+        <div
+          class="flex items-center justify-between border-b border-gray-100 px-6 py-4"
+        >
+          <div>
+            <h2 class="text-lg font-semibold text-gray-900">Payment Details</h2>
+            <p class="text-sm text-gray-500">Transaction information</p>
+          </div>
+
+          <button
+            id="closePaymentModal"
+            type="button"
+            class="rounded-lg p-2 text-gray-400 hover:bg-gray-100 hover:text-gray-700"
+            aria-label="Close modal"
+          >
+            <i data-lucide="x" class="h-5 w-5"></i>
+          </button>
+        </div>
+
+        <!-- Modal Content -->
+        <div
+          id="viewPaymentContent"
+          class="max-h-[70vh] space-y-5 overflow-y-auto p-6"
+        >
+          <!-- Payment details populated by payments.js -->
+        </div>
+
+        <!-- Modal Footer -->
+        <div class="flex justify-end border-t border-gray-100 px-6 py-4">
+          <button
+            id="closePaymentModalFooter"
+            type="button"
+            class="rounded-lg bg-gray-100 px-4 py-2 text-sm font-medium text-gray-700 hover:bg-gray-200"
+          >
+            Close
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      lucide.createIcons();
+    </script>
+    <script type="module" src="../js/payments.js"></script>
+  </body>
+</html>

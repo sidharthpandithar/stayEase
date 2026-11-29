@@ -1,4 +1,5 @@
 import express from "express";
+
 import {
   getMyProfile,
   getMyRoom,
@@ -6,14 +7,14 @@ import {
   getMyPaymentHistory,
 } from "../controllers/tenantPortalController.js";
 
+import tenantAuthMiddleware from "../middleware/tenantAuthMiddleware.js";
+
 const router = express.Router();
 
-router.get("/profile", getMyProfile);
-
-router.get("/room", getMyRoom);
-
-router.get("/rent-bills", getMyRentBills);
-
-router.get("/payment-history", getMyPaymentHistory);
+// Tenant dashboard APIs
+router.get("/me", tenantAuthMiddleware, getMyProfile);
+router.get("/room", tenantAuthMiddleware, getMyRoom);
+router.get("/rent", tenantAuthMiddleware, getMyRentBills);
+router.get("/payments", tenantAuthMiddleware, getMyPaymentHistory);
 
 export default router;
