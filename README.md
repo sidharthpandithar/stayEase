@@ -77,6 +77,7 @@ StayEase/
 ├── frontend/
 │   ├── admin/
 │   ├── tenant/
+│   └── assets/
 │   ├── css/
 │   └── js/
 │
@@ -84,15 +85,15 @@ StayEase/
 │   ├── config/
 │   ├── controllers/
 │   ├── middleware/
+│   └── docs/
 │   ├── models/
 │   ├── routes/
+│   └── scripts/
 │   └── server.js
 │
 ├── README.md
 └── .gitignore
 ```
-
-*Note: Update the directory names above if your actual repository structure differs.*
 
 ## ⚙️ Installation & Setup
 
@@ -132,7 +133,16 @@ Run the startup command configured in your backend `package.json`.
 
 The backend development server runs locally on port **3000**.
 
-### 6. Launch the Frontend
+### 6. Install Frontend Dependencies
+
+Navigate to the backend directory and install the required packages.
+
+```bash
+cd frontend
+npm install
+```
+
+### 7. Launch the Frontend
 
 Open the frontend entry page in your browser or use your configured local development server.
 
